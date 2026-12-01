@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#233c7b">
+  <title>Normas APA · Taller de investigación</title>
+  <meta name="description" content="Practica las normas APA (7.ª edición): arma referencias a partir de la fuente, elige la cita correcta dentro del texto y da formato a un trabajo escrito.">
+  <link rel="preload" href="fonts/lato-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script defer src="js/datos.js"></script>
+  <script defer src="js/comun.js"></script>
+  <script defer src="js/referencias.js"></script>
+  <script defer src="js/citas.js"></script>
+  <script defer src="js/formato.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#actividad">Saltar a la actividad</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <rect x="3" y="3" width="34" height="34" rx="8" fill="none" stroke="currentColor" stroke-width="2.6"/>
+          <path d="M11 13h18M11 19h18M11 25h11" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M26 24.5c0-1.6 1-2.6 2.4-2.6M29.6 24.5c0-1.6 1-2.6 2.4-2.6" stroke="#f6a62e" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+          <circle cx="27.4" cy="26.6" r="1.9" fill="#f6a62e"/><circle cx="31" cy="26.6" r="1.9" fill="#f6a62e"/>
+        </svg>
+        <div>
+          <h1>Normas APA</h1>
+          <p class="brand-sub">Taller de investigación · 7.ª edición</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="actividad" tabindex="-1">
+    <section class="toolbar" aria-label="Partes de la actividad">
+      <div class="wrap">
+        <div class="tabs" role="tablist" aria-label="Partes de la actividad">
+          <button class="tab" role="tab" id="tab-ref" aria-controls="panel-ref" aria-selected="true" type="button">1 · Arma la referencia</button>
+          <button class="tab" role="tab" id="tab-cita" aria-controls="panel-cita" aria-selected="false" tabindex="-1" type="button">2 · Cita en el texto</button>
+          <button class="tab" role="tab" id="tab-fmt" aria-controls="panel-fmt" aria-selected="false" tabindex="-1" type="button">3 · Formato de página</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap content">
+      <!-- ================= 1 · Arma la referencia ================= -->
+      <section id="panel-ref" role="tabpanel" aria-labelledby="tab-ref">
+        <div class="selector">
+          <span class="field-label" id="fuentes-label">Fuente <span class="progreso" id="ref-progreso"></span></span>
+          <div class="fuentes" id="ref-fuentes" role="group" aria-labelledby="fuentes-label"></div>
+        </div>
+
+        <div class="ref-layout">
+          <section class="card fuente-card" aria-labelledby="ref-tipo">
+            <p class="kicker" id="ref-kicker">La fuente que consultaste</p>
+            <h2 id="ref-tipo">—</h2>
+            <div class="fuente-vista" id="ref-vista"></div>
+          </section>
+
+          <section class="card armado" aria-labelledby="armado-title">
+            <h2 id="armado-title">Arma su referencia</h2>
+            <p class="instr">Saca los datos de la fuente. Arrastra las piezas a la hoja en el orden correcto, o tócalas para agregarlas al final. Toca una pieza de la hoja para ponerla en <i>cursiva</i>, moverla o quitarla. <b>Ojo:</b> algunas piezas están mal escritas o sobran.</p>
+
+            <div class="hoja-linea" id="ref-linea" aria-label="Tu referencia" role="list">
+              <p class="hoja-vacia" id="ref-vacia">Arrastra aquí las piezas de la referencia…</p>
+            </div>
+
+            <div class="pieza-tools" id="ref-tools" role="group" aria-label="Pieza seleccionada">
+              <button class="btn btn-secondary btn-sm" id="ref-cursiva" type="button" aria-pressed="false" disabled><i class="ico-k">K</i> Cursiva</button>
+              <button class="btn btn-ghost-dark btn-sm" id="ref-izq" type="button" disabled aria-label="Mover a la izquierda">◀</button>
+              <button class="btn btn-ghost-dark btn-sm" id="ref-der" type="button" disabled aria-label="Mover a la derecha">▶</button>
+              <button class="btn btn-ghost-dark btn-sm" id="ref-quitar" type="button" disabled>Quitar</button>
+              <span class="tools-hint" id="ref-hint">Toca una pieza de la hoja para editarla.</span>
+            </div>
+
+            <div class="banco-piezas">
+              <span class="field-label">Piezas</span>
+              <div class="piezas" id="ref-banco"></div>
+            </div>
+
+            <details class="modelo">
+              <summary>Ver el modelo para este tipo de fuente</summary>
+              <p class="modelo-txt" id="ref-modelo"></p>
+            </details>
+
+            <div class="acciones">
+              <button class="btn btn-ghost-dark" id="ref-reiniciar" type="button">Empezar de nuevo</button>
+              <button class="btn btn-ghost-dark" id="ref-solucion" type="button">Ver solución</button>
+              <button class="btn btn-primary" id="ref-comprobar" type="button">
+                Comprobar
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+
+            <div class="resultado" id="ref-resultado" hidden tabindex="-1">
+              <p class="veredicto" id="ref-veredicto"></p>
+              <ul class="revision" id="ref-revision"></ul>
+              <div class="correcta" id="ref-correcta" hidden>
+                <p class="field-label">Así queda en tu lista de referencias</p>
+                <p class="ref-final" id="ref-final"></p>
+                <ul class="leyenda-partes" id="ref-leyenda"></ul>
+                <p class="note" id="ref-nota"></p>
+                <button class="btn btn-primary" id="ref-siguiente" type="button">Siguiente fuente</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- ================= 2 · Cita en el texto ================= -->
+      <section id="panel-cita" role="tabpanel" aria-labelledby="tab-cita" hidden>
+        <div class="cita-layout">
+          <div class="card cita-juego" id="cita-juego">
+            <div class="reto-barra">
+              <p class="reto-num" id="cita-num">Pregunta 1 de 12</p>
+              <ol class="puntos" id="cita-puntos" aria-label="Progreso"></ol>
+              <p class="reto-score"><span id="cita-score">0</span> puntos · racha <span id="cita-racha">0</span></p>
+            </div>
+            <p class="kicker" id="cita-tema"></p>
+            <h2 class="cita-preg">Completa la cita en el trabajo</h2>
+
+            <div class="cita-ficha" id="cita-ficha"></div>
+
+            <div class="papel" id="cita-papel"></div>
+
+            <p class="field-label opciones-label" id="cita-op-label">Arrastra la cita correcta al hueco, o tócala</p>
+            <div class="cita-opciones" id="cita-opciones" role="group" aria-labelledby="cita-op-label"></div>
+
+            <div class="retro" id="cita-retro" hidden>
+              <p class="retro-titulo" id="cita-retro-titulo"></p>
+              <p class="retro-texto" id="cita-retro-texto"></p>
+              <button class="btn btn-primary" id="cita-sig" type="button">Siguiente</button>
+            </div>
+          </div>
+
+          <div class="card fin" id="cita-fin" hidden>
+            <p class="estrellas" id="fin-estrellas" aria-hidden="true"></p>
+            <h2 id="fin-titulo"></h2>
+            <p class="instr" id="fin-texto"></p>
+            <ul class="fin-errores" id="fin-errores"></ul>
+            <button class="btn btn-primary" id="fin-otra" type="button">Otra ronda</button>
+          </div>
+
+          <aside class="card reglas" aria-labelledby="reglas-title">
+            <h2 id="reglas-title">Reglas rápidas</h2>
+            <table class="tabla-reglas">
+              <thead><tr><th scope="col">Caso</th><th scope="col">Entre paréntesis</th><th scope="col">Narrativa</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Un autor</th><td>(Pérez, 2020)</td><td>Pérez (2020)</td></tr>
+                <tr><th scope="row">Dos autores</th><td>(Pérez y Soto, 2020)</td><td>Pérez y Soto (2020)</td></tr>
+                <tr><th scope="row">Tres o más</th><td>(Pérez et al., 2020)</td><td>Pérez et al. (2020)</td></tr>
+                <tr><th scope="row">Institución (1.ª vez)</th><td>(Secretaría de Salud [SS], 2020)</td><td>Secretaría de Salud (SS, 2020)</td></tr>
+                <tr><th scope="row">Institución (después)</th><td>(SS, 2020)</td><td>SS (2020)</td></tr>
+                <tr><th scope="row">Sin fecha</th><td>(Pérez, s. f.)</td><td>Pérez (s. f.)</td></tr>
+                <tr><th scope="row">Cita textual</th><td>(Pérez, 2020, p. 15)</td><td>Pérez (2020) … (p. 15)</td></tr>
+              </tbody>
+            </table>
+            <ul class="reglas-notas">
+              <li><b>Textual corta</b> (menos de 40 palabras): entre comillas, dentro del párrafo.</li>
+              <li><b>Textual larga</b> (40 o más): en bloque, con sangría de 1.27 cm y sin comillas.</li>
+              <li><b>Paráfrasis</b> (con tus palabras): autor y año; la página es opcional.</li>
+            </ul>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ================= 3 · Formato de página ================= -->
+      <section id="panel-fmt" role="tabpanel" aria-labelledby="tab-fmt" hidden>
+        <p class="instr fmt-intro">Este trabajo tiene el formato equivocado. Cambia las opciones hasta que cumpla con APA y mira cómo cambia la hoja. Al terminar, presiona <b>Comprobar</b>.</p>
+        <div class="fmt-layout">
+          <section class="card vista-card" aria-label="Vista de la hoja">
+            <div class="seg paginas" id="fmt-paginas" role="group" aria-label="Página que se muestra">
+              <button type="button" data-p="portada" aria-pressed="false">Portada</button>
+              <button type="button" data-p="cuerpo" class="active" aria-pressed="true">Primera página</button>
+              <button type="button" data-p="refs" aria-pressed="false">Referencias</button>
+            </div>
+            <div class="hoja-scroll">
+              <div class="hoja-marco" id="fmt-marco">
+                <div class="hoja" id="fmt-hoja" aria-live="polite"></div>
+              </div>
+              <p class="note hoja-pie">Hoja tamaño carta (21.6 × 27.9 cm) vista en pequeño.</p>
+            </div>
+          </section>
+
+          <section class="card controles" aria-labelledby="ctl-title">
+            <h2 id="ctl-title">Formato</h2>
+            <div class="ctl-grupo" data-p="cuerpo">
+              <h3>Texto</h3>
+              <div class="fila2">
+                <label class="field"><span class="field-label">Tipo de letra</span><select id="fmt-letra"></select></label>
+                <div class="field"><span class="field-label" id="tam-label">Tamaño (puntos)</span><div class="seg" id="fmt-tam" role="group" aria-labelledby="tam-label"></div></div>
+              </div>
+              <div class="field"><span class="field-label" id="inter-label">Interlineado</span><div class="seg" id="fmt-inter" role="group" aria-labelledby="inter-label"></div></div>
+              <div class="field"><span class="field-label" id="alinea-label">Alineación del texto</span><div class="seg" id="fmt-alinea" role="group" aria-labelledby="alinea-label"></div></div>
+              <div class="field"><span class="field-label" id="sangria-label">Sangría al inicio de cada párrafo</span><div class="seg" id="fmt-sangria" role="group" aria-labelledby="sangria-label"></div></div>
+            </div>
+            <div class="ctl-grupo" data-p="cuerpo">
+              <h3>Página</h3>
+              <div class="field"><span class="field-label" id="margen-label">Márgenes (los cuatro lados)</span><div class="seg" id="fmt-margen" role="group" aria-labelledby="margen-label"></div></div>
+              <div class="field"><span class="field-label" id="num-label">Número de página</span><div class="seg" id="fmt-num" role="group" aria-labelledby="num-label"></div></div>
+            </div>
+            <div class="ctl-grupo" data-p="cuerpo">
+              <h3>Encabezados</h3>
+              <div class="field"><span class="field-label" id="enc1-label">Nivel 1 (como «Método»)</span><div class="seg seg-2" id="fmt-enc1" role="group" aria-labelledby="enc1-label"></div></div>
+              <div class="field"><span class="field-label" id="enc2-label">Nivel 2 (como «Participantes»)</span><div class="seg seg-2" id="fmt-enc2" role="group" aria-labelledby="enc2-label"></div></div>
+            </div>
+            <div class="ctl-grupo" data-p="portada">
+              <h3>Portada</h3>
+              <label class="check"><input type="checkbox" id="fmt-negrita"> Título en negrita</label>
+              <span class="field-label">Orden de los datos (de arriba hacia abajo)</span>
+              <ol class="orden" id="fmt-portada"></ol>
+            </div>
+            <div class="ctl-grupo" data-p="refs">
+              <h3>Referencias</h3>
+              <div class="field"><span class="field-label" id="refs-label">Sangría de cada referencia</span><div class="seg" id="fmt-refs" role="group" aria-labelledby="refs-label"></div></div>
+              <span class="field-label">Orden de la lista</span>
+              <ol class="orden" id="fmt-orden-refs"></ol>
+            </div>
+
+            <div class="acciones">
+              <button class="btn btn-ghost-dark" id="fmt-reiniciar" type="button">Empezar de nuevo</button>
+              <button class="btn btn-ghost-dark" id="fmt-solucion" type="button">Ver solución</button>
+              <button class="btn btn-primary" id="fmt-comprobar" type="button">
+                Comprobar
+                <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </button>
+            </div>
+            <div class="resultado" id="fmt-resultado" hidden tabindex="-1">
+              <p class="veredicto" id="fmt-veredicto"></p>
+              <ul class="revision" id="fmt-revision"></ul>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Basado en la 7.ª edición de las normas APA, con la adaptación al español («y» en lugar de «&amp;»). Los autores, revistas y sitios de los ejemplos son inventados.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>
